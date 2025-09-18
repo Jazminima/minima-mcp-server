@@ -1,0 +1,23 @@
+{
+  "balance_display": {
+    "description": "Display user's token balances",
+    "html_snippet": "<div class=\"balance-container\">\n    <div class=\"token-item\" id=\"minima-balance\">\n        <div class=\"token-icon\">₥</div>\n        <div class=\"token-info\">\n            <div class=\"token-name\">Minima</div>\n            <div class=\"token-balance\">0.00</div>\n        </div>\n    </div>\n</div>",
+    "js_snippet": "// Fetch and display balance\nMDS.cmd('balance', function(response) {\n    if (response.status) {\n        response.response.forEach(token => {\n            updateBalanceDisplay(token.tokenid, token.sendable);\n        });\n    }\n});\n\nfunction updateBalanceDisplay(tokenId, balance) {\n    const element = document.getElementById('balance-' + tokenId);\n    if (element) {\n        element.textContent = balance;\n    }\n}",
+    "mds_commands": ["balance"],
+    "category": "ui-pattern"
+  },
+  "send_form": {
+    "description": "Form for sending tokens",
+    "html_snippet": "<form id=\"send-form\" class=\"send-form\">\n    <div class=\"form-group\">\n        <label for=\"recipient\">Recipient Address</label>\n        <input type=\"text\" id=\"recipient\" placeholder=\"0x... or Mx...\" required>\n    </div>\n    <div class=\"form-group\">\n        <label for=\"amount\">Amount</label>\n        <input type=\"number\" id=\"amount\" step=\"0.00000001\" min=\"0\" required>\n    </div>\n    <div class=\"form-group\">\n        <label for=\"tokenid\">Token (optional)</label>\n        <select id=\"tokenid\">\n            <option value=\"0x00\">Minima</option>\n        </select>\n    </div>\n    <button type=\"submit\">Send</button>\n</form>",
+    "js_snippet": "document.getElementById('send-form').addEventListener('submit', function(e) {\n    e.preventDefault();\n    \n    const recipient = document.getElementById('recipient').value;\n    const amount = document.getElementById('amount').value;\n    const tokenid = document.getElementById('tokenid').value;\n    \n    // Validate address format\n    if (!recipient.match(/^(0x|Mx)[0-9a-zA-Z]+$/)) {\n        alert('Invalid address format');\n        return;\n    }\n    \n    // Send transaction\n    MDS.cmd('send address:' + recipient + ' amount:' + amount + ' tokenid:' + tokenid, \n        function(response) {\n            if (response.status) {\n                alert('Transaction sent successfully');\n                // Refresh balance\n                loadBalance();\n            } else {\n                alert('Error: ' + response.error);\n            }\n        }\n    );\n});",
+    "mds_commands": ["send", "balance"],
+    "category": "ui-pattern"
+  },
+  "transaction_history": {
+    "description": "Display transaction history",
+    "html_snippet": "<div class=\"history-container\">\n    <h3>Transaction History</h3>\n    <div id=\"history-list\" class=\"history-list\">\n        <!-- Transactions will be populated here -->\n    </div>\n</div>",
+    "js_snippet": "function loadTransactionHistory() {\n    MDS.cmd('history max:50', function(response) {\n        if (response.status) {\n            const historyList = document.getElementById('history-list');\n            historyList.innerHTML = '';\n            \n            response.response.forEach(tx => {\n                const txElement = createTransactionElement(tx);\n                historyList.appendChild(txElement);\n            });\n        }\n    });\n}\n\nfunction createTransactionElement(tx) {\n    const div = document.createElement('div');\n    div.className = 'transaction-item';\n    div.innerHTML = `\n        <div class=\"tx-info\">\n            <div class=\"tx-amount\">${tx.amount || 'N/A'}</div>\n            <div class=\"tx-date\">${new Date(tx.date).toLocaleDateString()}</div>\n            <div class=\"tx-type\">${tx.isblock ? 'Block' : 'Transaction'}</div>\n        </div>\n    `;\n    return div;\n}",
+    "mds_commands": ["history"],
+    "category": "ui-pattern"
+  }
+}

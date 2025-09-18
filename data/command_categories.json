@@ -1,0 +1,106 @@
+{
+  "general": [
+    "balance",
+    "block",
+    "checkaddress",
+    "coincheck",
+    "coinexport",
+    "coinimport",
+    "cointrack",
+    "consolidate",
+    "getaddress",
+    "hashtest",
+    "history",
+    "newaddress",
+    "printmmr",
+    "printtree",
+    "quit",
+    "seedrandom",
+    "status",
+    "tokencreate",
+    "tokenvalidate",
+    "trace"
+  ],
+  "search": [
+    "keys",
+    "coins",
+    "tokens",
+    "txpow"
+  ],
+  "backup": [
+    "archive",
+    "backup",
+    "megammr (from v1.0.41)",
+    "megammrsync (from v1.0.41)",
+    "mysql",
+    "mysqlcoins",
+    "reset",
+    "restore",
+    "restoresync",
+    "vault"
+  ],
+  "minidapp": [
+    "mds",
+    "checkmode",
+    "checkpending",
+    "checkrestore"
+  ],
+  "network": [
+    "connect",
+    "disconnect",
+    "message",
+    "network",
+    "peers",
+    "ping",
+    "rpc",
+    "webhooks"
+  ],
+  "maxima": [
+    "maxcontacts",
+    "maxcreate",
+    "maxextra",
+    "maxima",
+    "maxsign",
+    "maxverify"
+  ],
+  "scripts": [
+    "newscript",
+    "removescript",
+    "runscript",
+    "scripts",
+    "tutorial"
+  ],
+  "transactions": [
+    "multisig",
+    "send",
+    "sendpoll",
+    "sendnosign",
+    "sendsign",
+    "sendview",
+    "sendpost",
+    "burn",
+    "logs",
+    "txnbasics",
+    "txncheck",
+    "txnclear",
+    "txncreate",
+    "txndelete",
+    "txnexport",
+    "txnimport",
+    "txninput",
+    "txnlist",
+    "txnoutput",
+    "txnpost",
+    "txnscript",
+    "txnsign",
+    "txnstate",
+    "sendfrom",
+    "createfrom",
+    "signfrom",
+    "postfrom"
+  ],
+  "signatures": [
+    "sign",
+    "verify"
+  ]
+}
